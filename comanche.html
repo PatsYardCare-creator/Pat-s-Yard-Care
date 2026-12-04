@@ -835,6 +835,52 @@
     btn.disabled = false;
     btn.textContent = 'Send My Request →';
   });
+
+  // Copy each website quote request to the Pat's Yard Care app
+// Sends a copy of every website quote request to the Pat's Yard Care app
+// (Quotes page + a push notification). Your Web3Forms email still works
+// exactly as it does now; if this part ever fails, nothing visible changes.
+//
+// v2: finds the form by its Web3Forms key instead of an id, reads the fields
+// BEFORE the page's own code can clear them, and keeps sending even if the
+// page changes after the form is submitted.
+
+(function () {
+  var keyInput = document.querySelector('form input[name="access_key"]');
+  var form = keyInput ? keyInput.form : document.getElementById('contactForm');
+  if (!form) return;
+
+  form.addEventListener(
+    'submit',
+    function () {
+      try {
+        var out = { name: '', phone: '', email: '', details: '' };
+        new FormData(form).forEach(function (value, key) {
+          var k = String(key).toLowerCase();
+          var v = String(value || '').trim();
+          if (!v) return;
+          if (k === 'from_name' || k === 'subject' || k === 'botcheck') return; // hidden Web3Forms fields, not the customer's
+          if (k.indexOf('email') !== -1) out.email = v;
+          else if (k.indexOf('phone') !== -1) out.phone = v;
+          else if (k.indexOf('message') !== -1 || k.indexOf('detail') !== -1) out.details = v;
+          else if (k.indexOf('name') !== -1 && k !== 'access_key') out.name = out.name || v;
+        });
+        if (!out.details) out.details = '(no message provided)';
+        fetch('https://patsyardcare.floot.app/_api/quote_request', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ json: out }),
+          keepalive: true,
+        }).catch(function (err) {
+          console.error('Could not sync quote request to the app:', err);
+        });
+      } catch (err) {
+        console.error('Could not sync quote request to the app:', err);
+      }
+    },
+    true // capture phase: runs before the page's own submit handler
+  );
+})();
 </script>
 </body>
 </html>
