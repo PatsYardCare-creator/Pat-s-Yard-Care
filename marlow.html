@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pat's Yard Care | Lawn Care &amp; Landscaping in Marlow, OK</title>
-  <meta name="keywords" content="lawn care Marlow OK, lawn mowing Marlow, bush trimming Marlow Oklahoma, yard cleanup Marlow, landscaping Marlow OK" />
-  <meta name="description" content="Professional lawn care serving Marlow, Oklahoma. Mowing, edging, bush &amp; shrub trimming, and seasonal yard cleanups. Call (580) 475-1561 for a free quote!" />
+  <title>Pat's Yard Care | Lawn Care &amp; Fence Repair in Marlow, OK</title>
+  <meta name="keywords" content="lawn care Marlow OK, lawn mowing Marlow, bush trimming Marlow Oklahoma, yard cleanup Marlow, landscaping Marlow OK, fence repair Marlow OK, fence replacement Marlow Oklahoma, sod installation Marlow OK, lawn reseeding Marlow OK, lawn fertilizing Marlow OK" />
+  <meta name="description" content="Lawn care serving Marlow, Oklahoma: mowing, fence repair, sod &amp; reseeding, fertilizing, bush trimming &amp; yard cleanups. Call (580) 475-1561 for a free quote!" />
 
   <!-- Link Preview (Open Graph) -->
   <meta property="og:title" content="Pat's Yard Care — Lawn Care in Marlow, OK" />
-  <meta property="og:description" content="Serving Marlow, OK. Lawn mowing, edging, bush &amp; shrub trimming, seasonal cleanups. Call (580) 475-1561 for a free quote!" />
+  <meta property="og:description" content="Serving Marlow, OK. Lawn mowing, fence repair, sod &amp; reseeding, fertilizing, bush trimming &amp; cleanups. Call (580) 475-1561 for a free quote!" />
   <meta property="og:image" content="https://patsyardcare.com/preview.png" />
   <meta property="og:url" content="https://patsyardcare.com/marlow.html" />
   <meta property="og:type" content="website" />
@@ -18,7 +18,7 @@
   <!-- iMessage / Twitter preview -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Pat's Yard Care — Lawn Care in Marlow, OK" />
-  <meta name="twitter:description" content="Serving Marlow, OK. Lawn mowing, edging, bush &amp; shrub trimming, seasonal cleanups. Call (580) 475-1561 for a free quote!" />
+  <meta name="twitter:description" content="Serving Marlow, OK. Lawn mowing, fence repair, sod &amp; reseeding, fertilizing, bush trimming &amp; cleanups. Call (580) 475-1561 for a free quote!" />
   <meta name="twitter:image" content="https://patsyardcare.com/preview.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -102,6 +102,18 @@
     @media (max-width: 600px) {
       .leaf-fall svg.leaf-hide-mobile { display: none; }
     }
+
+    .snow-fall { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
+    .snow-fall svg { position: absolute; top: -6vh; will-change: transform; animation: snowFall linear infinite; }
+    @keyframes snowFall {
+      0%   { transform: translate(0, -6vh) rotate(0deg); }
+      25%  { transform: translate(calc(var(--drift, 1) * 18px), 25vh) rotate(50deg); }
+      50%  { transform: translate(calc(var(--drift, 1) * -14px), 50vh) rotate(110deg); }
+      75%  { transform: translate(calc(var(--drift, 1) * 20px), 75vh) rotate(170deg); }
+      100% { transform: translate(0, 110vh) rotate(230deg); }
+    }
+    @media (prefers-reduced-motion: reduce) { .snow-fall { display: none; } }
+    @media (max-width: 600px) { .snow-fall svg.snow-hide-mobile { display: none; } }
     .hero-bg { position: absolute; inset: 0; z-index: 0;
       background: radial-gradient(ellipse 60% 60% at 70% 50%, rgba(74,140,63,.10) 0%, transparent 70%),
                   radial-gradient(ellipse 40% 40% at 20% 80%, rgba(122,182,72,.08) 0%, transparent 60%); }
@@ -184,6 +196,17 @@
         linear-gradient(rgba(255,255,255,.6), rgba(255,255,255,.74)),
         url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIj4KICA8cmVjdCB4PSIxODUiIHk9IjI1NSIgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiByeD0iNCIgZmlsbD0iIzViN2E4YyIvPgogIDxyZWN0IHg9IjE5NSIgeT0iMjMwIiB3aWR0aD0iMTAiIGhlaWdodD0iMjgiIGZpbGw9IiM1YjdhOGMiLz4KICA8bGluZSB4MT0iMjAwIiB5MT0iMjYwIiB4Mj0iOTcuMiIgeTI9IjEzNy40IiBzdHJva2U9IiNhYWNkZWEiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMC41Ii8+PGxpbmUgeDE9IjIwMCIgeTE9IjI2MCIgeDI9IjE0NS4zIiB5Mj0iMTA5LjYiIHN0cm9rZT0iI2FhY2RlYSIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIwLjUiLz48bGluZSB4MT0iMjAwIiB5MT0iMjYwIiB4Mj0iMjAwLjAiIHkyPSIxMDAuMCIgc3Ryb2tlPSIjYWFjZGVhIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9IjAuNSIvPjxsaW5lIHgxPSIyMDAiIHkxPSIyNjAiIHgyPSIyNTQuNyIgeTI9IjEwOS42IiBzdHJva2U9IiNhYWNkZWEiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMC41Ii8+PGxpbmUgeDE9IjIwMCIgeTE9IjI2MCIgeDI9IjMwMi44IiB5Mj0iMTM3LjQiIHN0cm9rZT0iI2FhY2RlYSIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIwLjUiLz4KICA8cGF0aCBkPSJNMTIwLDc4LjA1NzAwMzQxMTAwMTAyIEMxMzAuNzQ4Njk2OTMwMDk5MDcsODguODA1NzAwMzQxMTAwMSAxMjcuMTY1Nzk3OTUzMzk5MzksMTAxLjk0Mjk5NjU4ODk5ODk4IDEyMCwxMDEuOTQyOTk2NTg4OTk4OTggQzExMi44MzQyMDIwNDY2MDA2MSwxMDEuOTQyOTk2NTg4OTk4OTggMTA5LjI1MTMwMzA2OTkwMDkzLDg4LjgwNTcwMDM0MTEwMDEgMTIwLDc4LjA1NzAwMzQxMTAwMTAyIHoiIGZpbGw9IiM1YjliZDUiIG9wYWNpdHk9IjAuNTUiLz48cGF0aCBkPSJNMjEwLDQ5LjA5NDkwNDk1NjQ1Mjk5IEMyMTkuODE0NTg1NTM5MTkyMyw1OC45MDk0OTA0OTU2NDUzIDIxNi41NDMwNTcwMjYxMjgyLDcwLjkwNTA5NTA0MzU0NyAyMTAsNzAuOTA1MDk1MDQzNTQ3IEMyMDMuNDU2OTQyOTczODcxOCw3MC45MDUwOTUwNDM1NDcgMjAwLjE4NTQxNDQ2MDgwNzcsNTguOTA5NDkwNDk1NjQ1MyAyMTAsNDkuMDk0OTA0OTU2NDUyOTkgeiIgZmlsbD0iIzViOWJkNSIgb3BhY2l0eT0iMC41NSIvPjxwYXRoIGQ9Ik0zMDAsODYuMDk0MzkzMTYxNzYwODggQzMxMi41MTUwNDYxNTQ0MTUyLDk4LjYwOTQzOTMxNjE3NjEgMzA4LjM0MzM2NDEwMjk0MzUsMTEzLjkwNTYwNjgzODIzOTEyIDMwMCwxMTMuOTA1NjA2ODM4MjM5MTIgQzI5MS42NTY2MzU4OTcwNTY1LDExMy45MDU2MDY4MzgyMzkxMiAyODcuNDg0OTUzODQ1NTg0OCw5OC42MDk0MzkzMTYxNzYxIDMwMCw4Ni4wOTQzOTMxNjE3NjA4OCB6IiBmaWxsPSIjNWI5YmQ1IiBvcGFjaXR5PSIwLjU1Ii8+PHBhdGggZD0iTTE2MCwxMzkuNTY1MzgyMjc5OTk0NzQgQzE2OS4zOTExNTU5NDgwMDQ3MiwxNDguOTU2NTM4MjI3OTk5NSAxNjYuMjYwNzcwNjMyMDAzMTYsMTYwLjQzNDYxNzcyMDAwNTI2IDE2MCwxNjAuNDM0NjE3NzIwMDA1MjYgQzE1My43MzkyMjkzNjc5OTY4NCwxNjAuNDM0NjE3NzIwMDA1MjYgMTUwLjYwODg0NDA1MTk5NTI4LDE0OC45NTY1MzgyMjc5OTk1IDE2MCwxMzkuNTY1MzgyMjc5OTk0NzQgeiIgZmlsbD0iIzViOWJkNSIgb3BhY2l0eT0iMC41NSIvPjxwYXRoIGQ9Ik0yNjAsMTU2Ljc4NDcwNzk3NDE1OTg2IEMyNzEuODkzNzYyODIzMjU2MSwxNjguNjc4NDcwNzk3NDE2IDI2Ny45MjkxNzUyMTU1MDQxLDE4My4yMTUyOTIwMjU4NDAxNCAyNjAsMTgzLjIxNTI5MjAyNTg0MDE0IEMyNTIuMDcwODI0Nzg0NDk1OTMsMTgzLjIxNTI5MjAyNTg0MDE0IDI0OC4xMDYyMzcxNzY3NDM5LDE2OC42Nzg0NzA3OTc0MTYgMjYwLDE1Ni43ODQ3MDc5NzQxNTk4NiB6IiBmaWxsPSIjNWI5YmQ1IiBvcGFjaXR5PSIwLjU1Ii8+PHBhdGggZD0iTTkwLDE1Ny44MDU4NjY0OTg1MjQ1IEMxMDAuOTc0NzIwMTUxMzI3OTYsMTY4Ljc4MDU4NjY0OTg1MjQ0IDk3LjMxNjQ4MDEwMDg4NTMxLDE4Mi4xOTQxMzM1MDE0NzU1IDkwLDE4Mi4xOTQxMzM1MDE0NzU1IEM4Mi42ODM1MTk4OTkxMTQ2OSwxODIuMTk0MTMzNTAxNDc1NSA3OS4wMjUyNzk4NDg2NzIwNCwxNjguNzgwNTg2NjQ5ODUyNDQgOTAsMTU3LjgwNTg2NjQ5ODUyNDUgeiIgZmlsbD0iIzViOWJkNSIgb3BhY2l0eT0iMC41NSIvPjxwYXRoIGQ9Ik0zMzAsMTM5LjY1MjAwNjQ1MTM1MTc1IEMzMzkuMzEzMTk0MTkzNzgzNDMsMTQ4Ljk2NTIwMDY0NTEzNTE4IDMzNi4yMDg3OTYxMjkxODg5NSwxNjAuMzQ3OTkzNTQ4NjQ4MjUgMzMwLDE2MC4zNDc5OTM1NDg2NDgyNSBDMzIzLjc5MTIwMzg3MDgxMTA1LDE2MC4zNDc5OTM1NDg2NDgyNSAzMjAuNjg2ODA1ODA2MjE2NTcsMTQ4Ljk2NTIwMDY0NTEzNTE4IDMzMCwxMzkuNjUyMDA2NDUxMzUxNzUgeiIgZmlsbD0iIzViOWJkNSIgb3BhY2l0eT0iMC41NSIvPgo8L3N2Zz4=") center bottom / cover no-repeat;
     }
+    .service-card.sod-card {
+      background:
+        linear-gradient(rgba(255,255,255,.6), rgba(255,255,255,.74)),
+        url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIj4KPHJlY3QgeD0iMCIgeT0iMjM2IiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjY0IiBmaWxsPSIjM2E1YTMwIiBvcGFjaXR5PSIwLjE0Ii8+CjxwYXRoIGQ9Ik0wLDE5NiBMMTY4LDE5NiBMMTY4LDMwMCBMMCwzMDAgWiIgZmlsbD0iIzhhNmE0NSIgb3BhY2l0eT0iMC41NSIvPgo8ZWxsaXBzZSBjeD0iODgiIGN5PSIyMjMiIHJ4PSI1IiByeT0iMyIgZmlsbD0iIzZmNTIzMyIgb3BhY2l0eT0iMC41Ii8+CjxlbGxpcHNlIGN4PSIxOCIgY3k9IjIxMyIgcng9IjYiIHJ5PSI0IiBmaWxsPSIjNmY1MjMzIiBvcGFjaXR5PSIwLjUiLz4KPGVsbGlwc2UgY3g9IjMwIiBjeT0iMjUwIiByeD0iNiIgcnk9IjQiIGZpbGw9IiM2ZjUyMzMiIG9wYWNpdHk9IjAuNSIvPgo8ZWxsaXBzZSBjeD0iMjAiIGN5PSIyNjgiIHJ4PSI0IiByeT0iMiIgZmlsbD0iIzZmNTIzMyIgb3BhY2l0eT0iMC41Ii8+CjxlbGxpcHNlIGN4PSIxNSIgY3k9IjIxNSIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjNmY1MjMzIiBvcGFjaXR5PSIwLjUiLz4KPGVsbGlwc2UgY3g9IjExMyIgY3k9IjIxMiIgcng9IjQiIHJ5PSIyIiBmaWxsPSIjNmY1MjMzIiBvcGFjaXR5PSIwLjUiLz4KPGVsbGlwc2UgY3g9IjI5IiBjeT0iMjc0IiByeD0iNSIgcnk9IjMiIGZpbGw9IiM2ZjUyMzMiIG9wYWNpdHk9IjAuNSIvPgo8ZWxsaXBzZSBjeD0iMjEiIGN5PSIyNzYiIHJ4PSI0IiByeT0iMiIgZmlsbD0iIzZmNTIzMyIgb3BhY2l0eT0iMC41Ii8+CjxlbGxpcHNlIGN4PSI2MyIgY3k9IjI4NCIgcng9IjYiIHJ5PSI0IiBmaWxsPSIjNmY1MjMzIiBvcGFjaXR5PSIwLjUiLz4KPGVsbGlwc2UgY3g9IjE1NSIgY3k9IjIxMSIgcng9IjYiIHJ5PSI0IiBmaWxsPSIjNmY1MjMzIiBvcGFjaXR5PSIwLjUiLz4KPGVsbGlwc2UgY3g9IjE1NSIgY3k9IjI1NCIgcng9IjQiIHJ5PSIyIiBmaWxsPSIjNmY1MjMzIiBvcGFjaXR5PSIwLjUiLz4KPGVsbGlwc2UgY3g9IjYyIiBjeT0iMjA5IiByeD0iNiIgcnk9IjQiIGZpbGw9IiM2ZjUyMzMiIG9wYWNpdHk9IjAuNSIvPgo8ZWxsaXBzZSBjeD0iNDAiIGN5PSIyNDEiIHJ4PSI1IiByeT0iMyIgZmlsbD0iIzZmNTIzMyIgb3BhY2l0eT0iMC41Ii8+CjxlbGxpcHNlIGN4PSI0MiIgY3k9IjI3MyIgcng9IjQiIHJ5PSIyIiBmaWxsPSIjNmY1MjMzIiBvcGFjaXR5PSIwLjUiLz4KPGVsbGlwc2UgY3g9IjE1MiIgY3k9IjI0MyIgcng9IjYiIHJ5PSI0IiBmaWxsPSIjNmY1MjMzIiBvcGFjaXR5PSIwLjUiLz4KPGVsbGlwc2UgY3g9IjUyIiBjeT0iMjE3IiByeD0iNiIgcnk9IjQiIGZpbGw9IiM2ZjUyMzMiIG9wYWNpdHk9IjAuNSIvPgo8ZWxsaXBzZSBjeD0iMTUyIiBjeT0iMjg1IiByeD0iNCIgcnk9IjIiIGZpbGw9IiM2ZjUyMzMiIG9wYWNpdHk9IjAuNSIvPgo8ZWxsaXBzZSBjeD0iMTAxIiBjeT0iMjE2IiByeD0iNiIgcnk9IjQiIGZpbGw9IiM2ZjUyMzMiIG9wYWNpdHk9IjAuNSIvPgo8ZWxsaXBzZSBjeD0iMjIiIGN5PSIyNzYiIHJ4PSI0IiByeT0iMiIgZmlsbD0iIzZmNTIzMyIgb3BhY2l0eT0iMC41Ii8+CjxlbGxpcHNlIGN4PSI1OCIgY3k9IjI2NyIgcng9IjYiIHJ5PSI0IiBmaWxsPSIjNmY1MjMzIiBvcGFjaXR5PSIwLjUiLz4KPGVsbGlwc2UgY3g9IjE0MiIgY3k9IjI1OCIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjNmY1MjMzIiBvcGFjaXR5PSIwLjUiLz4KPGVsbGlwc2UgY3g9IjEyNSIgY3k9IjI3OCIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjNmY1MjMzIiBvcGFjaXR5PSIwLjUiLz4KPGVsbGlwc2UgY3g9Ijk4IiBjeT0iMjQyIiByeD0iNCIgcnk9IjIiIGZpbGw9IiM2ZjUyMzMiIG9wYWNpdHk9IjAuNSIvPgo8ZWxsaXBzZSBjeD0iNTIiIGN5PSIyMzUiIHJ4PSI0IiByeT0iMiIgZmlsbD0iIzZmNTIzMyIgb3BhY2l0eT0iMC41Ii8+CjxlbGxpcHNlIGN4PSIxNTMiIGN5PSIyNDIiIHJ4PSI2IiByeT0iNCIgZmlsbD0iIzZmNTIzMyIgb3BhY2l0eT0iMC41Ii8+CjxlbGxpcHNlIGN4PSIxMzIiIGN5PSIyNDciIHJ4PSI2IiByeT0iNCIgZmlsbD0iIzZmNTIzMyIgb3BhY2l0eT0iMC41Ii8+CjxjaXJjbGUgY3g9IjEyNCIgY3k9IjI0NCIgcj0iMS44IiBmaWxsPSIjZDljMjdhIi8+CjxjaXJjbGUgY3g9IjI4IiBjeT0iMjIzIiByPSIxLjgiIGZpbGw9IiNkOWMyN2EiLz4KPGNpcmNsZSBjeD0iMTQxIiBjeT0iMjYxIiByPSIxLjgiIGZpbGw9IiNkOWMyN2EiLz4KPGNpcmNsZSBjeD0iNTIiIGN5PSIyNTEiIHI9IjEuOCIgZmlsbD0iI2Q5YzI3YSIvPgo8Y2lyY2xlIGN4PSI0OCIgY3k9IjI3MCIgcj0iMS44IiBmaWxsPSIjZDljMjdhIi8+CjxjaXJjbGUgY3g9IjExNyIgY3k9IjIxMyIgcj0iMS44IiBmaWxsPSIjZDljMjdhIi8+CjxjaXJjbGUgY3g9IjI5IiBjeT0iMjc5IiByPSIxLjgiIGZpbGw9IiNkOWMyN2EiLz4KPGNpcmNsZSBjeD0iMTU2IiBjeT0iMjQ4IiByPSIxLjgiIGZpbGw9IiNkOWMyN2EiLz4KPGNpcmNsZSBjeD0iOTciIGN5PSIyNTIiIHI9IjEuOCIgZmlsbD0iI2Q5YzI3YSIvPgo8Y2lyY2xlIGN4PSIxMzciIGN5PSIyODIiIHI9IjEuOCIgZmlsbD0iI2Q5YzI3YSIvPgo8Y2lyY2xlIGN4PSIxMjYiIGN5PSIyMTYiIHI9IjEuOCIgZmlsbD0iI2Q5YzI3YSIvPgo8Y2lyY2xlIGN4PSIzMyIgY3k9IjI0MiIgcj0iMS44IiBmaWxsPSIjZDljMjdhIi8+CjxjaXJjbGUgY3g9IjEzMSIgY3k9IjIxNiIgcj0iMS44IiBmaWxsPSIjZDljMjdhIi8+CjxjaXJjbGUgY3g9IjI1IiBjeT0iMjQ3IiByPSIxLjgiIGZpbGw9IiNkOWMyN2EiLz4KPHBhdGggZD0iTTQwLDI1MCBxLTYsLTE0IC0xMCwtMTYgTTQwLDI1MCBxMCwtMTggMCwtMjAgTTQwLDI1MCBxNiwtMTQgMTAsLTE2IiBzdHJva2U9IiM0YThjM2YiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik05NiwyMzIgcS02LC0xNCAtMTAsLTE2IE05NiwyMzIgcTAsLTE4IDAsLTIwIE05NiwyMzIgcTYsLTE0IDEwLC0xNiIgc3Ryb2tlPSIjNGE4YzNmIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNMTI4LDI3MiBxLTYsLTE0IC0xMCwtMTYgTTEyOCwyNzIgcTAsLTE4IDAsLTIwIE0xMjgsMjcyIHE2LC0xNCAxMCwtMTYiIHN0cm9rZT0iIzRhOGMzZiIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTY2LDI4MiBxLTYsLTE0IC0xMCwtMTYgTTY2LDI4MiBxMCwtMTggMCwtMjAgTTY2LDI4MiBxNiwtMTQgMTAsLTE2IiBzdHJva2U9IiM0YThjM2YiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxyZWN0IHg9IjE2OCIgeT0iMTk2IiB3aWR0aD0iNTYiIGhlaWdodD0iMjYiIGZpbGw9IiM1YTljNGEiIHN0cm9rZT0iIzNhNmUzMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHJ4PSIyIi8+CjxyZWN0IHg9IjIyNCIgeT0iMTk2IiB3aWR0aD0iNTYiIGhlaWdodD0iMjYiIGZpbGw9IiM0YThjM2YiIHN0cm9rZT0iIzNhNmUzMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHJ4PSIyIi8+CjxyZWN0IHg9IjI4MCIgeT0iMTk2IiB3aWR0aD0iNTYiIGhlaWdodD0iMjYiIGZpbGw9IiM1YTljNGEiIHN0cm9rZT0iIzNhNmUzMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHJ4PSIyIi8+CjxyZWN0IHg9IjMzNiIgeT0iMTk2IiB3aWR0aD0iNTYiIGhlaWdodD0iMjYiIGZpbGw9IiM0YThjM2YiIHN0cm9rZT0iIzNhNmUzMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHJ4PSIyIi8+CjxyZWN0IHg9IjM5MiIgeT0iMTk2IiB3aWR0aD0iOCIgaGVpZ2h0PSIyNiIgZmlsbD0iIzVhOWM0YSIgc3Ryb2tlPSIjM2E2ZTMwIiBzdHJva2Utd2lkdGg9IjEuNSIgcng9IjIiLz4KPHJlY3QgeD0iMTY4IiB5PSIyMjIiIHdpZHRoPSIyOCIgaGVpZ2h0PSIyNiIgZmlsbD0iIzRhOGMzZiIgc3Ryb2tlPSIjM2E2ZTMwIiBzdHJva2Utd2lkdGg9IjEuNSIgcng9IjIiLz4KPHJlY3QgeD0iMTk2IiB5PSIyMjIiIHdpZHRoPSI1NiIgaGVpZ2h0PSIyNiIgZmlsbD0iIzVhOWM0YSIgc3Ryb2tlPSIjM2E2ZTMwIiBzdHJva2Utd2lkdGg9IjEuNSIgcng9IjIiLz4KPHJlY3QgeD0iMjUyIiB5PSIyMjIiIHdpZHRoPSI1NiIgaGVpZ2h0PSIyNiIgZmlsbD0iIzRhOGMzZiIgc3Ryb2tlPSIjM2E2ZTMwIiBzdHJva2Utd2lkdGg9IjEuNSIgcng9IjIiLz4KPHJlY3QgeD0iMzA4IiB5PSIyMjIiIHdpZHRoPSI1NiIgaGVpZ2h0PSIyNiIgZmlsbD0iIzVhOWM0YSIgc3Ryb2tlPSIjM2E2ZTMwIiBzdHJva2Utd2lkdGg9IjEuNSIgcng9IjIiLz4KPHJlY3QgeD0iMzY0IiB5PSIyMjIiIHdpZHRoPSIzNiIgaGVpZ2h0PSIyNiIgZmlsbD0iIzRhOGMzZiIgc3Ryb2tlPSIjM2E2ZTMwIiBzdHJva2Utd2lkdGg9IjEuNSIgcng9IjIiLz4KPHJlY3QgeD0iMTY4IiB5PSIyNDgiIHdpZHRoPSI1NiIgaGVpZ2h0PSIyNiIgZmlsbD0iIzVhOWM0YSIgc3Ryb2tlPSIjM2E2ZTMwIiBzdHJva2Utd2lkdGg9IjEuNSIgcng9IjIiLz4KPHJlY3QgeD0iMjI0IiB5PSIyNDgiIHdpZHRoPSI1NiIgaGVpZ2h0PSIyNiIgZmlsbD0iIzRhOGMzZiIgc3Ryb2tlPSIjM2E2ZTMwIiBzdHJva2Utd2lkdGg9IjEuNSIgcng9IjIiLz4KPHJlY3QgeD0iMjgwIiB5PSIyNDgiIHdpZHRoPSI1NiIgaGVpZ2h0PSIyNiIgZmlsbD0iIzVhOWM0YSIgc3Ryb2tlPSIjM2E2ZTMwIiBzdHJva2Utd2lkdGg9IjEuNSIgcng9IjIiLz4KPHJlY3QgeD0iMzM2IiB5PSIyNDgiIHdpZHRoPSI1NiIgaGVpZ2h0PSIyNiIgZmlsbD0iIzRhOGMzZiIgc3Ryb2tlPSIjM2E2ZTMwIiBzdHJva2Utd2lkdGg9IjEuNSIgcng9IjIiLz4KPHJlY3QgeD0iMzkyIiB5PSIyNDgiIHdpZHRoPSI4IiBoZWlnaHQ9IjI2IiBmaWxsPSIjNWE5YzRhIiBzdHJva2U9IiMzYTZlMzAiIHN0cm9rZS13aWR0aD0iMS41IiByeD0iMiIvPgo8cmVjdCB4PSIxNjgiIHk9IjI3NCIgd2lkdGg9IjI4IiBoZWlnaHQ9IjI2IiBmaWxsPSIjNGE4YzNmIiBzdHJva2U9IiMzYTZlMzAiIHN0cm9rZS13aWR0aD0iMS41IiByeD0iMiIvPgo8cmVjdCB4PSIxOTYiIHk9IjI3NCIgd2lkdGg9IjU2IiBoZWlnaHQ9IjI2IiBmaWxsPSIjNWE5YzRhIiBzdHJva2U9IiMzYTZlMzAiIHN0cm9rZS13aWR0aD0iMS41IiByeD0iMiIvPgo8cmVjdCB4PSIyNTIiIHk9IjI3NCIgd2lkdGg9IjU2IiBoZWlnaHQ9IjI2IiBmaWxsPSIjNGE4YzNmIiBzdHJva2U9IiMzYTZlMzAiIHN0cm9rZS13aWR0aD0iMS41IiByeD0iMiIvPgo8cmVjdCB4PSIzMDgiIHk9IjI3NCIgd2lkdGg9IjU2IiBoZWlnaHQ9IjI2IiBmaWxsPSIjNWE5YzRhIiBzdHJva2U9IiMzYTZlMzAiIHN0cm9rZS13aWR0aD0iMS41IiByeD0iMiIvPgo8cmVjdCB4PSIzNjQiIHk9IjI3NCIgd2lkdGg9IjM2IiBoZWlnaHQ9IjI2IiBmaWxsPSIjNGE4YzNmIiBzdHJva2U9IiMzYTZlMzAiIHN0cm9rZS13aWR0aD0iMS41IiByeD0iMiIvPgo8cGF0aCBkPSJNMTc2LDE5NiBsLTMsLTkgTTE4MCwxOTYgbDAsLTEyIE0xODQsMTk2IGwzLC05IiBzdHJva2U9IiM0YThjM2YiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTE5NCwxOTYgbC0zLC05IE0xOTgsMTk2IGwwLC0xMiBNMjAyLDE5NiBsMywtOSIgc3Ryb2tlPSIjNGE4YzNmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yMTIsMTk2IGwtMywtOSBNMjE2LDE5NiBsMCwtMTIgTTIyMCwxOTYgbDMsLTkiIHN0cm9rZT0iIzRhOGMzZiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNMjMwLDE5NiBsLTMsLTkgTTIzNCwxOTYgbDAsLTEyIE0yMzgsMTk2IGwzLC05IiBzdHJva2U9IiM0YThjM2YiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTI0OCwxOTYgbC0zLC05IE0yNTIsMTk2IGwwLC0xMiBNMjU2LDE5NiBsMywtOSIgc3Ryb2tlPSIjNGE4YzNmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yNjYsMTk2IGwtMywtOSBNMjcwLDE5NiBsMCwtMTIgTTI3NCwxOTYgbDMsLTkiIHN0cm9rZT0iIzRhOGMzZiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNMjg0LDE5NiBsLTMsLTkgTTI4OCwxOTYgbDAsLTEyIE0yOTIsMTk2IGwzLC05IiBzdHJva2U9IiM0YThjM2YiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTMwMiwxOTYgbC0zLC05IE0zMDYsMTk2IGwwLC0xMiBNMzEwLDE5NiBsMywtOSIgc3Ryb2tlPSIjNGE4YzNmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0zMjAsMTk2IGwtMywtOSBNMzI0LDE5NiBsMCwtMTIgTTMyOCwxOTYgbDMsLTkiIHN0cm9rZT0iIzRhOGMzZiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNMzM4LDE5NiBsLTMsLTkgTTM0MiwxOTYgbDAsLTEyIE0zNDYsMTk2IGwzLC05IiBzdHJva2U9IiM0YThjM2YiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTM1NiwxOTYgbC0zLC05IE0zNjAsMTk2IGwwLC0xMiBNMzY0LDE5NiBsMywtOSIgc3Ryb2tlPSIjNGE4YzNmIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0zNzQsMTk2IGwtMywtOSBNMzc4LDE5NiBsMCwtMTIgTTM4MiwxOTYgbDMsLTkiIHN0cm9rZT0iIzRhOGMzZiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNMzkyLDE5NiBsLTMsLTkgTTM5NiwxOTYgbDAsLTEyIE00MDAsMTk2IGwzLC05IiBzdHJva2U9IiM0YThjM2YiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHJlY3QgeD0iMjA2IiB5PSIxMTgiIHdpZHRoPSIxMjAiIGhlaWdodD0iNzAiIHJ4PSI4IiBmaWxsPSIjNWE5YzRhIi8+PHJlY3QgeD0iMjA2IiB5PSIxMTgiIHdpZHRoPSIxMjAiIGhlaWdodD0iMTQiIHJ4PSI2IiBmaWxsPSIjNmZiMjVjIi8+CjxlbGxpcHNlIGN4PSIyMDYiIGN5PSIxNTMiIHJ4PSIyMiIgcnk9IjM1IiBmaWxsPSIjOGE2YTQ1Ii8+PGVsbGlwc2UgY3g9IjIwNiIgY3k9IjE1MyIgcng9IjE2IiByeT0iMjgiIGZpbGw9IiM2ZjUyMzMiLz48ZWxsaXBzZSBjeD0iMjA2IiBjeT0iMTUzIiByeD0iMTAiIHJ5PSIyMCIgZmlsbD0iIzhhNmE0NSIvPjxlbGxpcHNlIGN4PSIyMDYiIGN5PSIxNTMiIHJ4PSI0IiByeT0iMTEiIGZpbGw9IiM1YTQxMjkiLz4KPC9zdmc+") center bottom / cover no-repeat;
+    }
+    .service-card.fert-card {
+      background:
+        linear-gradient(rgba(255,255,255,.62), rgba(255,255,255,.76)),
+        url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIj4KPHJlY3QgeD0iMCIgeT0iMjM2IiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjY0IiBmaWxsPSIjM2E1YTMwIiBvcGFjaXR5PSIwLjE0Ii8+CjxyZWN0IHg9IjAiIHk9IjIwNiIgd2lkdGg9IjQwMCIgaGVpZ2h0PSI5NCIgZmlsbD0iIzRhOGMzZiIvPgo8cmVjdCB4PSIwIiB5PSIyMDYiIHdpZHRoPSI0MDAiIGhlaWdodD0iOTQiIGZpbGw9IiM1YTljNGEiIG9wYWNpdHk9IjAuNSIvPgo8cGF0aCBkPSJNNCwyMDYgcTMsLTEwIDYsLTIwIiBzdHJva2U9IiM0YThjM2YiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0xNiwyMDYgcTIsLTcgNCwtMTQiIHN0cm9rZT0iIzRhOGMzZiIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTI4LDIwNiBxMSwtMTAgMiwtMjAiIHN0cm9rZT0iIzRhOGMzZiIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTQwLDIwNiBxMywtNSA2LC0xMCIgc3Ryb2tlPSIjNGE4YzNmIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNNTIsMjA2IHEtMiwtNyAtNCwtMTUiIHN0cm9rZT0iIzRhOGMzZiIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTY0LDIwNiBxLTMsLTkgLTYsLTE5IiBzdHJva2U9IiM0YThjM2YiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik03NiwyMDYgcS00LC04IC04LC0xNyIgc3Ryb2tlPSIjNGE4YzNmIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNODgsMjA2IHEwLC02IDAsLTEzIiBzdHJva2U9IiM0YThjM2YiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0xMDAsMjA2IHEtMSwtNiAtMiwtMTIiIHN0cm9rZT0iIzRhOGMzZiIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTExMiwyMDYgcTIsLTggNCwtMTYiIHN0cm9rZT0iIzRhOGMzZiIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTEyNCwyMDYgcS0zLC04IC02LC0xNyIgc3Ryb2tlPSIjNGE4YzNmIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNMTM2LDIwNiBxMywtNiA2LC0xMiIgc3Ryb2tlPSIjNGE4YzNmIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNMTQ4LDIwNiBxNCwtOCA4LC0xNiIgc3Ryb2tlPSIjNGE4YzNmIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNMTYwLDIwNiBxLTIsLTcgLTQsLTE0IiBzdHJva2U9IiM0YThjM2YiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0xNzIsMjA2IHE0LC04IDgsLTE2IiBzdHJva2U9IiM0YThjM2YiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0xODQsMjA2IHEyLC03IDQsLTE0IiBzdHJva2U9IiM0YThjM2YiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0xOTYsMjA2IHEyLC03IDQsLTE1IiBzdHJva2U9IiM0YThjM2YiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yMDgsMjA2IHEtMiwtNiAtNCwtMTMiIHN0cm9rZT0iIzRhOGMzZiIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTIyMCwyMDYgcS0yLC01IC00LC0xMSIgc3Ryb2tlPSIjNGE4YzNmIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNMjMyLDIwNiBxLTEsLTYgLTIsLTEyIiBzdHJva2U9IiM0YThjM2YiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yNDQsMjA2IHEtMSwtMTAgLTIsLTIwIiBzdHJva2U9IiM0YThjM2YiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yNTYsMjA2IHEzLC01IDYsLTEwIiBzdHJva2U9IiM0YThjM2YiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yNjgsMjA2IHEtMiwtOSAtNCwtMTkiIHN0cm9rZT0iIzRhOGMzZiIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTI4MCwyMDYgcTAsLTcgMCwtMTQiIHN0cm9rZT0iIzRhOGMzZiIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTI5MiwyMDYgcS0yLC01IC00LC0xMCIgc3Ryb2tlPSIjNGE4YzNmIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNMzA0LDIwNiBxNCwtOCA4LC0xNiIgc3Ryb2tlPSIjNGE4YzNmIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNMzE2LDIwNiBxMSwtNyAyLC0xNSIgc3Ryb2tlPSIjNGE4YzNmIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNMzI4LDIwNiBxNCwtNiA4LC0xMiIgc3Ryb2tlPSIjNGE4YzNmIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNMzQwLDIwNiBxLTQsLTkgLTgsLTE5IiBzdHJva2U9IiM0YThjM2YiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0zNTIsMjA2IHE0LC04IDgsLTE3IiBzdHJva2U9IiM0YThjM2YiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0zNjQsMjA2IHEyLC04IDQsLTE2IiBzdHJva2U9IiM0YThjM2YiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0zNzYsMjA2IHEyLC04IDQsLTE2IiBzdHJva2U9IiM0YThjM2YiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0zODgsMjA2IHEzLC01IDYsLTExIiBzdHJva2U9IiM0YThjM2YiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yNTAsOTIgTDMzMCw5MiBMMzE2LDEzOCBMMjY0LDEzOCBaIiBmaWxsPSIjYzc2YTJlIi8+PHJlY3QgeD0iMjQ2IiB5PSI4NiIgd2lkdGg9Ijg4IiBoZWlnaHQ9IjEwIiByeD0iNCIgZmlsbD0iI2E4NTQxZiIvPgo8cmVjdCB4PSIyODQiIHk9IjEzOCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjNmI2YjZiIi8+PGNpcmNsZSBjeD0iMjkwIiBjeT0iMTc2IiByPSIzMCIgZmlsbD0iIzJiMmIyYiIvPjxjaXJjbGUgY3g9IjI5MCIgY3k9IjE3NiIgcj0iMjEiIGZpbGw9IiM3ZDdkN2QiLz48Y2lyY2xlIGN4PSIyOTAiIGN5PSIxNzYiIHI9IjYiIGZpbGw9IiMyYjJiMmIiLz4KPHBhdGggZD0iTTMyNiw5NiBMMzgwLDQwIEwzOTIsNDgiIHN0cm9rZT0iIzQ0NCIgc3Ryb2tlLXdpZHRoPSI3IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPGNpcmNsZSBjeD0iMTkyIiBjeT0iMTYyIiByPSIyIiBmaWxsPSIjYzlhNDRjIi8+CjxjaXJjbGUgY3g9IjcxIiBjeT0iMTgyIiByPSIyIiBmaWxsPSIjZjdmNGVlIi8+CjxjaXJjbGUgY3g9IjE4MyIgY3k9IjE4OSIgcj0iMiIgZmlsbD0iI2YzZWNkOCIvPgo8Y2lyY2xlIGN4PSIxMjMiIGN5PSIxODkiIHI9IjMiIGZpbGw9IiNmM2VjZDgiLz4KPGNpcmNsZSBjeD0iNDgiIGN5PSIxNzciIHI9IjIiIGZpbGw9IiNmN2Y0ZWUiLz4KPGNpcmNsZSBjeD0iMTE4IiBjeT0iMTU5IiByPSIzIiBmaWxsPSIjZjdmNGVlIi8+CjxjaXJjbGUgY3g9IjE1MSIgY3k9IjEzMyIgcj0iMi41IiBmaWxsPSIjYzlhNDRjIi8+CjxjaXJjbGUgY3g9IjE1MyIgY3k9IjEzNCIgcj0iMi41IiBmaWxsPSIjZjNlY2Q4Ii8+CjxjaXJjbGUgY3g9IjY2IiBjeT0iMTc3IiByPSIyLjUiIGZpbGw9IiNjOWE0NGMiLz4KPGNpcmNsZSBjeD0iMjQyIiBjeT0iMTU0IiByPSIzIiBmaWxsPSIjZTBjOThhIi8+CjxjaXJjbGUgY3g9IjE2MiIgY3k9IjExMCIgcj0iMyIgZmlsbD0iI2Y3ZjRlZSIvPgo8Y2lyY2xlIGN4PSI2NyIgY3k9IjE4MyIgcj0iMyIgZmlsbD0iI2YzZWNkOCIvPgo8Y2lyY2xlIGN4PSIyMjQiIGN5PSIxMTAiIHI9IjIiIGZpbGw9IiNmN2Y0ZWUiLz4KPGNpcmNsZSBjeD0iMTYyIiBjeT0iMTY4IiByPSIyLjUiIGZpbGw9IiNlMGM5OGEiLz4KPGNpcmNsZSBjeD0iMTIxIiBjeT0iMTg0IiByPSIzIiBmaWxsPSIjZjdmNGVlIi8+CjxjaXJjbGUgY3g9IjE5MiIgY3k9IjEyNyIgcj0iMiIgZmlsbD0iI2UwYzk4YSIvPgo8Y2lyY2xlIGN4PSIyMzYiIGN5PSIxODUiIHI9IjIiIGZpbGw9IiNlMGM5OGEiLz4KPGNpcmNsZSBjeD0iMTYyIiBjeT0iMTQ2IiByPSIyLjUiIGZpbGw9IiNmN2Y0ZWUiLz4KPGNpcmNsZSBjeD0iMjE3IiBjeT0iMTc2IiByPSIyLjUiIGZpbGw9IiNjOWE0NGMiLz4KPGNpcmNsZSBjeD0iOTYiIGN5PSIxODgiIHI9IjIiIGZpbGw9IiNmN2Y0ZWUiLz4KPGNpcmNsZSBjeD0iMTQ0IiBjeT0iMTY3IiByPSIyLjUiIGZpbGw9IiNmN2Y0ZWUiLz4KPGNpcmNsZSBjeD0iNTAiIGN5PSIxNzAiIHI9IjIiIGZpbGw9IiNmM2VjZDgiLz4KPGNpcmNsZSBjeD0iODgiIGN5PSIxNjkiIHI9IjIuNSIgZmlsbD0iI2YzZWNkOCIvPgo8Y2lyY2xlIGN4PSIxNTIiIGN5PSIxODMiIHI9IjMiIGZpbGw9IiNmN2Y0ZWUiLz4KPGNpcmNsZSBjeD0iMjM0IiBjeT0iMTE2IiByPSIyIiBmaWxsPSIjYzlhNDRjIi8+CjxjaXJjbGUgY3g9IjIzMCIgY3k9IjExMCIgcj0iMyIgZmlsbD0iI2UwYzk4YSIvPgo8Y2lyY2xlIGN4PSIxNTIiIGN5PSIxNTYiIHI9IjMiIGZpbGw9IiNmN2Y0ZWUiLz4KPGNpcmNsZSBjeD0iNTIiIGN5PSIxODAiIHI9IjMiIGZpbGw9IiNjOWE0NGMiLz4KPGNpcmNsZSBjeD0iMTQ4IiBjeT0iMTEyIiByPSIzIiBmaWxsPSIjZTBjOThhIi8+CjxjaXJjbGUgY3g9IjczIiBjeT0iMTYyIiByPSIyIiBmaWxsPSIjZjNlY2Q4Ii8+CjxjaXJjbGUgY3g9IjY4IiBjeT0iMTcyIiByPSIzIiBmaWxsPSIjZTBjOThhIi8+CjxjaXJjbGUgY3g9IjE4NiIgY3k9IjE1OSIgcj0iMyIgZmlsbD0iI2M5YTQ0YyIvPgo8Y2lyY2xlIGN4PSIxOTgiIGN5PSIxNjEiIHI9IjMiIGZpbGw9IiNlMGM5OGEiLz4KPGNpcmNsZSBjeD0iMzUiIGN5PSIxODciIHI9IjIiIGZpbGw9IiNmM2VjZDgiLz4KPGNpcmNsZSBjeD0iMTY0IiBjeT0iMTg5IiByPSIyIiBmaWxsPSIjZTBjOThhIi8+CjxjaXJjbGUgY3g9IjM3IiBjeT0iMTg0IiByPSIyLjUiIGZpbGw9IiNlMGM5OGEiLz4KPGNpcmNsZSBjeD0iMTA0IiBjeT0iMTQyIiByPSIyLjUiIGZpbGw9IiNmN2Y0ZWUiLz4KPGNpcmNsZSBjeD0iMTY5IiBjeT0iMTg5IiByPSIyLjUiIGZpbGw9IiNlMGM5OGEiLz4KPGNpcmNsZSBjeD0iNDUiIGN5PSIxODAiIHI9IjIuNSIgZmlsbD0iI2M5YTQ0YyIvPgo8Y2lyY2xlIGN4PSIyNDEiIGN5PSIxNTciIHI9IjMiIGZpbGw9IiNlMGM5OGEiLz4KPGNpcmNsZSBjeD0iMTY2IiBjeT0iMTU5IiByPSIyLjUiIGZpbGw9IiNlMGM5OGEiLz4KPGNpcmNsZSBjeD0iMTg1IiBjeT0iMTQxIiByPSIyIiBmaWxsPSIjZTBjOThhIi8+CjxjaXJjbGUgY3g9Ijc0IiBjeT0iMTcyIiByPSIyIiBmaWxsPSIjZjNlY2Q4Ii8+CjxjaXJjbGUgY3g9IjExMyIgY3k9IjE1NyIgcj0iMyIgZmlsbD0iI2M5YTQ0YyIvPgo8Y2lyY2xlIGN4PSIyMzAiIGN5PSIxNjgiIHI9IjIiIGZpbGw9IiNlMGM5OGEiLz4KPGNpcmNsZSBjeD0iNzgiIGN5PSIxNDciIHI9IjIuNSIgZmlsbD0iI2YzZWNkOCIvPgo8L3N2Zz4=") center bottom / cover no-repeat;
+    }
+
     .service-card p { font-size: .9rem; color: var(--text-muted); line-height: 1.7; }
 
     #why { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; background: linear-gradient(200deg, var(--green-pale) 0%, var(--cream) 55%); }
@@ -216,6 +239,11 @@
     .contact-input::placeholder { color: rgba(255,255,255,.4); }
     .contact-input:focus { border-color: var(--accent); }
     .contact-input.full { grid-column: 1 / -1; }
+    select.contact-input { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 2.6rem;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'><path d='M1 1l6 6 6-6' fill='none' stroke='%23ffffff' stroke-opacity='.7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+      background-repeat: no-repeat; background-position: right 1.1rem center; }
+    select.contact-input:has(option[value=""]:checked) { color: rgba(255,255,255,.4); }
+    select.contact-input option { color: #1a2e1a; background: #ffffff; }
     textarea.contact-input { resize: vertical; min-height: 120px; margin-bottom: 1rem; }
 
     .btn-submit { width: 100%; padding: 1rem; background: var(--accent); color: var(--green-dark); border: none; border-radius: 12px; font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; transition: background .2s, transform .15s; }
@@ -463,6 +491,82 @@
       { "@type": "City", "name": "Marlow, OK" }
     ],
     "priceRange": "$$",
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Services",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Lawn Mowing & Maintenance"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Sod Installation & Reseeding"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Lawn Fertilizing"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Tree Trimming"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Bush & Shrub Trimming"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Flower Bed Cleaning"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Leaf Cleanup"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Sprinkler Repair & Line Extension"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Fence Repair & Replacement"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Christmas Light Installation"
+          }
+        }
+      ]
+    },
     "sameAs": [
       "https://www.facebook.com/PatsYardCare",
       "https://www.instagram.com/patsyardcare/",
@@ -490,8 +594,39 @@
   <svg class="leaf-fall-item" style="left:72.7%; width:20.9px; height:20.9px; opacity:0.39; --drift:1.39; animation-duration:19.4s; animation-delay:-7.0s;" viewBox="0 0 16 16" fill="#8a4a1f"><path d="M1.4 1.7c.216.289.65.84 1.725 1.274 1.093.44 2.884.774 5.834.528l.37-.023c1.823-.06 3.117.598 3.956 1.579C14.16 6.082 14.5 7.41 14.5 8.5c0 .58-.032 1.285-.229 1.997q.198.248.382.54c.756 1.2 1.19 2.563 1.348 3.966a1 1 0 0 1-1.98.198c-.13-.97-.397-1.913-.868-2.77C12.173 13.386 10.565 14 8 14c-1.854 0-3.32-.544-4.45-1.435-1.125-.887-1.89-2.095-2.391-3.383C.16 6.62.16 3.646.509 1.902L.73.806zm-.05 1.39c-.146 1.609-.008 3.809.74 5.728.457 1.17 1.13 2.213 2.079 2.961.942.744 2.185 1.22 3.83 1.221 2.588 0 3.91-.66 4.609-1.445-1.789-2.46-4.121-1.213-6.342-2.68-.74-.488-1.735-1.323-1.844-2.308-.023-.214.237-.274.38-.112 1.4 1.6 3.573 1.757 5.59 2.045 1.227.215 2.21.526 3.033 1.158.058-.39.075-.782.075-1.158 0-.91-.288-1.988-.975-2.792-.626-.732-1.622-1.281-3.167-1.229l-.316.02c-3.05.253-5.01-.08-6.291-.598a5.3 5.3 0 0 1-1.4-.811"/></svg>
 </div>
 
+<div class="snow-fall" aria-hidden="true">
+  <svg class="snow-flake" style="left:45.0%; width:17.2px; height:17.2px; opacity:0.82; --drift:0.85; animation-duration:24.3s; animation-delay:-4.9s;" viewBox="0 0 24 24" fill="none" stroke="#7fb0d9" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20" transform="rotate(0 12 12)"/><path d="M12 2v20" transform="rotate(60 12 12)"/><path d="M12 2v20" transform="rotate(120 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(0 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(60 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(120 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(180 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(240 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(300 12 12)"/></svg>
+  <svg class="snow-flake snow-hide-mobile" style="left:47.2%; width:17.8px; height:17.8px; opacity:0.57; --drift:0.70; animation-duration:15.1s; animation-delay:-21.1s;" viewBox="0 0 24 24" fill="none" stroke="#7fb0d9" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20" transform="rotate(0 12 12)"/><path d="M12 2v20" transform="rotate(60 12 12)"/><path d="M12 2v20" transform="rotate(120 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(0 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(60 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(120 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(180 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(240 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(300 12 12)"/></svg>
+  <svg class="snow-flake" style="left:62.3%; width:17.5px; height:17.5px; opacity:0.64; --drift:1.05; animation-duration:21.4s; animation-delay:-4.1s;" viewBox="0 0 24 24" fill="none" stroke="#8dbbe0" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20" transform="rotate(0 12 12)"/><path d="M12 2v20" transform="rotate(60 12 12)"/><path d="M12 2v20" transform="rotate(120 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(0 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(60 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(120 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(180 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(240 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(300 12 12)"/></svg>
+  <svg class="snow-flake snow-hide-mobile" style="left:81.0%; width:11.7px; height:11.7px; opacity:0.51; --drift:-1.00; animation-duration:23.3s; animation-delay:-8.5s;" viewBox="0 0 24 24" fill="none" stroke="#7fb0d9" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20" transform="rotate(0 12 12)"/><path d="M12 2v20" transform="rotate(60 12 12)"/><path d="M12 2v20" transform="rotate(120 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(0 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(60 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(120 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(180 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(240 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(300 12 12)"/></svg>
+  <svg class="snow-flake" style="left:82.0%; width:16.7px; height:16.7px; opacity:0.72; --drift:0.40; animation-duration:15.0s; animation-delay:-17.0s;" viewBox="0 0 24 24" fill="none" stroke="#a9cdea" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20" transform="rotate(0 12 12)"/><path d="M12 2v20" transform="rotate(60 12 12)"/><path d="M12 2v20" transform="rotate(120 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(0 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(60 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(120 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(180 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(240 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(300 12 12)"/></svg>
+  <svg class="snow-flake snow-hide-mobile" style="left:96.8%; width:22.0px; height:22.0px; opacity:0.79; --drift:0.72; animation-duration:16.8s; animation-delay:-7.5s;" viewBox="0 0 24 24" fill="none" stroke="#8dbbe0" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20" transform="rotate(0 12 12)"/><path d="M12 2v20" transform="rotate(60 12 12)"/><path d="M12 2v20" transform="rotate(120 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(0 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(60 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(120 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(180 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(240 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(300 12 12)"/></svg>
+  <svg class="snow-flake" style="left:55.5%; width:12.2px; height:12.2px; opacity:0.54; --drift:0.79; animation-duration:25.5s; animation-delay:-22.0s;" viewBox="0 0 24 24" fill="none" stroke="#8dbbe0" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20" transform="rotate(0 12 12)"/><path d="M12 2v20" transform="rotate(60 12 12)"/><path d="M12 2v20" transform="rotate(120 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(0 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(60 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(120 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(180 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(240 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(300 12 12)"/></svg>
+  <svg class="snow-flake snow-hide-mobile" style="left:22.3%; width:21.2px; height:21.2px; opacity:0.52; --drift:1.38; animation-duration:18.8s; animation-delay:-1.9s;" viewBox="0 0 24 24" fill="none" stroke="#7fb0d9" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20" transform="rotate(0 12 12)"/><path d="M12 2v20" transform="rotate(60 12 12)"/><path d="M12 2v20" transform="rotate(120 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(0 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(60 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(120 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(180 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(240 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(300 12 12)"/></svg>
+  <svg class="snow-flake" style="left:20.9%; width:18.4px; height:18.4px; opacity:0.62; --drift:0.73; animation-duration:25.6s; animation-delay:-19.7s;" viewBox="0 0 24 24" fill="none" stroke="#8dbbe0" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20" transform="rotate(0 12 12)"/><path d="M12 2v20" transform="rotate(60 12 12)"/><path d="M12 2v20" transform="rotate(120 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(0 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(60 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(120 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(180 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(240 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(300 12 12)"/></svg>
+  <svg class="snow-flake snow-hide-mobile" style="left:14.8%; width:18.8px; height:18.8px; opacity:0.50; --drift:1.20; animation-duration:16.1s; animation-delay:-14.5s;" viewBox="0 0 24 24" fill="none" stroke="#a9cdea" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20" transform="rotate(0 12 12)"/><path d="M12 2v20" transform="rotate(60 12 12)"/><path d="M12 2v20" transform="rotate(120 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(0 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(60 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(120 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(180 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(240 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(300 12 12)"/></svg>
+  <svg class="snow-flake" style="left:50.3%; width:21.8px; height:21.8px; opacity:0.77; --drift:1.04; animation-duration:15.4s; animation-delay:-10.9s;" viewBox="0 0 24 24" fill="none" stroke="#8dbbe0" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20" transform="rotate(0 12 12)"/><path d="M12 2v20" transform="rotate(60 12 12)"/><path d="M12 2v20" transform="rotate(120 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(0 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(60 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(120 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(180 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(240 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(300 12 12)"/></svg>
+  <svg class="snow-flake snow-hide-mobile" style="left:2.0%; width:20.5px; height:20.5px; opacity:0.84; --drift:1.40; animation-duration:14.2s; animation-delay:-4.9s;" viewBox="0 0 24 24" fill="none" stroke="#7fb0d9" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20" transform="rotate(0 12 12)"/><path d="M12 2v20" transform="rotate(60 12 12)"/><path d="M12 2v20" transform="rotate(120 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(0 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(60 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(120 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(180 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(240 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(300 12 12)"/></svg>
+  <svg class="snow-flake" style="left:63.0%; width:12.1px; height:12.1px; opacity:0.85; --drift:-0.84; animation-duration:14.1s; animation-delay:-15.9s;" viewBox="0 0 24 24" fill="none" stroke="#a9cdea" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20" transform="rotate(0 12 12)"/><path d="M12 2v20" transform="rotate(60 12 12)"/><path d="M12 2v20" transform="rotate(120 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(0 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(60 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(120 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(180 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(240 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(300 12 12)"/></svg>
+  <svg class="snow-flake snow-hide-mobile" style="left:38.7%; width:11.8px; height:11.8px; opacity:0.57; --drift:-0.42; animation-duration:18.4s; animation-delay:-16.2s;" viewBox="0 0 24 24" fill="none" stroke="#8dbbe0" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20" transform="rotate(0 12 12)"/><path d="M12 2v20" transform="rotate(60 12 12)"/><path d="M12 2v20" transform="rotate(120 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(0 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(60 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(120 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(180 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(240 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(300 12 12)"/></svg>
+  <svg class="snow-flake" style="left:93.1%; width:16.3px; height:16.3px; opacity:0.70; --drift:0.58; animation-duration:15.8s; animation-delay:-23.6s;" viewBox="0 0 24 24" fill="none" stroke="#7fb0d9" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20" transform="rotate(0 12 12)"/><path d="M12 2v20" transform="rotate(60 12 12)"/><path d="M12 2v20" transform="rotate(120 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(0 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(60 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(120 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(180 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(240 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(300 12 12)"/></svg>
+  <svg class="snow-flake snow-hide-mobile" style="left:25.7%; width:13.1px; height:13.1px; opacity:0.76; --drift:-1.09; animation-duration:18.7s; animation-delay:-12.5s;" viewBox="0 0 24 24" fill="none" stroke="#8dbbe0" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20" transform="rotate(0 12 12)"/><path d="M12 2v20" transform="rotate(60 12 12)"/><path d="M12 2v20" transform="rotate(120 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(0 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(60 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(120 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(180 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(240 12 12)"/><path d="M12 6l-2.5-2M12 6l2.5-2" transform="rotate(300 12 12)"/></svg>
+  <svg class="snow-flake" style="left:42.0%; width:5.5px; height:5.5px; opacity:0.61; --drift:0.49; animation-duration:16.6s; animation-delay:-4.9s;" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="#ffffff" stroke="#a9cdea" stroke-width="1"/></svg>
+  <svg class="snow-flake snow-hide-mobile" style="left:80.3%; width:8.0px; height:8.0px; opacity:0.69; --drift:-1.04; animation-duration:18.8s; animation-delay:-2.4s;" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="#ffffff" stroke="#a9cdea" stroke-width="1"/></svg>
+  <svg class="snow-flake" style="left:47.5%; width:8.3px; height:8.3px; opacity:0.78; --drift:-0.52; animation-duration:18.3s; animation-delay:-3.9s;" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="#ffffff" stroke="#a9cdea" stroke-width="1"/></svg>
+  <svg class="snow-flake snow-hide-mobile" style="left:3.6%; width:6.3px; height:6.3px; opacity:0.73; --drift:-0.34; animation-duration:13.3s; animation-delay:-10.1s;" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="#ffffff" stroke="#a9cdea" stroke-width="1"/></svg>
+  <svg class="snow-flake" style="left:94.4%; width:5.5px; height:5.5px; opacity:0.64; --drift:1.08; animation-duration:16.3s; animation-delay:-13.1s;" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="#ffffff" stroke="#a9cdea" stroke-width="1"/></svg>
+  <svg class="snow-flake snow-hide-mobile" style="left:57.5%; width:5.7px; height:5.7px; opacity:0.61; --drift:-0.68; animation-duration:13.9s; animation-delay:-5.9s;" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="#ffffff" stroke="#a9cdea" stroke-width="1"/></svg>
+  <svg class="snow-flake" style="left:5.2%; width:8.0px; height:8.0px; opacity:0.62; --drift:-0.88; animation-duration:13.6s; animation-delay:-19.0s;" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="#ffffff" stroke="#a9cdea" stroke-width="1"/></svg>
+  <svg class="snow-flake snow-hide-mobile" style="left:9.1%; width:7.7px; height:7.7px; opacity:0.82; --drift:-0.93; animation-duration:18.3s; animation-delay:-6.7s;" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="#ffffff" stroke="#a9cdea" stroke-width="1"/></svg>
+  <svg class="snow-flake" style="left:67.1%; width:9.5px; height:9.5px; opacity:0.86; --drift:1.06; animation-duration:11.2s; animation-delay:-9.5s;" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="#ffffff" stroke="#a9cdea" stroke-width="1"/></svg>
+  <svg class="snow-flake snow-hide-mobile" style="left:3.4%; width:8.3px; height:8.3px; opacity:0.71; --drift:-0.79; animation-duration:11.6s; animation-delay:-12.1s;" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="#ffffff" stroke="#a9cdea" stroke-width="1"/></svg>
+  <svg class="snow-flake" style="left:96.4%; width:9.4px; height:9.4px; opacity:0.82; --drift:1.05; animation-duration:16.6s; animation-delay:-8.7s;" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="#ffffff" stroke="#a9cdea" stroke-width="1"/></svg>
+  <svg class="snow-flake snow-hide-mobile" style="left:45.9%; width:7.7px; height:7.7px; opacity:0.76; --drift:-0.55; animation-duration:11.7s; animation-delay:-0.4s;" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="#ffffff" stroke="#a9cdea" stroke-width="1"/></svg>
+</div>
+
 <div class="seasonal-banner">
-  🍂 Leaves are falling fast — don't let your yard get buried. <a href="#contact">Book your fall cleanup →</a>
+  🍂 Leaf cleanup &amp; 🎄 Christmas lights — now booking both. <a href="#contact">Book yours →</a>
 </div>
 
 <nav id="navbar">
@@ -585,6 +720,16 @@
       <div class="service-icon"><svg viewBox="0 0 24 24" fill="#2d5a27"><path d="M3 13.5C3 11.57 4.57 10 6.5 10H9V8H6.5C3.47 8 1 10.47 1 13.5S3.47 19 6.5 19H9v-2H6.5C4.57 17 3 15.43 3 13.5zM8 14h8v-2H8v2zm7-6h-2.5v2H15v2h2v-2.09C18.16 9.56 19 8.13 19 6.5 19 4.57 17.43 3 15.5 3S12 4.57 12 6.5h2c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5c0 .65-.4 1.2-1 1.43V8z"/></svg></div>
       <h3>Professional Mowing &amp; Edging</h3>
       <p>Consistent, high-quality mowing schedules designed to keep your Marlow grass healthy and your curb appeal high.</p>
+    </div>
+    <div class="service-card sod-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24" fill="#2d5a27"><path d="M3 5h8v6H3V5zm10 0h8v6h-8V5zM3 13h5v6H3v-6zm7 0h8v6h-8v-6zm10 0h1v6h-1v-6z"/></svg></div>
+      <h3>Sod Installation &amp; Reseeding</h3>
+      <p>Bare, patchy, or worn-out lawn? We prep the soil and lay fresh sod for an instant green yard, or reseed thin areas so your grass grows back thick and even.</p>
+    </div>
+    <div class="service-card fert-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24" fill="#2d5a27"><path d="M6.05 8.05c-2.73 2.73-2.73 7.15-.02 9.88 1.47-3.4 4.09-6.24 7.36-7.93-2.77 2.34-4.71 5.61-5.39 9.32 2.6 1.23 5.8.78 7.95-1.37C19.1 14.2 18.9 7.5 21 3c-9 1-12.5 1-14.95 5.05z"/></svg></div>
+      <h3>Lawn Fertilizing</h3>
+      <p>Seasonal fertilizer applications that feed your grass, thicken growth, and build a deeper, greener lawn. Ask about adding it to your regular mowing schedule.</p>
     </div>
     <div class="service-card tree-card">
       <div class="service-icon"><svg viewBox="0 0 24 24" fill="#2d5a27"><path d="M17 8C8 10 5.9 16.17 3.82 21H5.71C7.36 17.36 9 14.15 12 12.23V21H14V11.5C14.83 10.78 15.82 10.08 17 9.46V21H19V8.29C18.38 8.1 17.72 8 17 8Z"/></svg></div>
@@ -686,6 +831,20 @@
         <input class="contact-input" type="text" name="name" placeholder="Your Name" required />
         <input class="contact-input" type="tel" name="phone" placeholder="Phone Number" />
         <input class="contact-input full" type="email" name="email" placeholder="Email Address" required />
+        <select class="contact-input full" name="service" aria-label="Service needed">
+          <option value="" selected>What service do you need? (optional)</option>
+          <option value="Lawn Mowing &amp; Maintenance">Lawn Mowing &amp; Maintenance</option>
+          <option value="Sod Installation &amp; Reseeding">Sod Installation &amp; Reseeding</option>
+          <option value="Lawn Fertilizing">Lawn Fertilizing</option>
+          <option value="Tree Trimming">Tree Trimming</option>
+          <option value="Bush &amp; Shrub Trimming">Bush &amp; Shrub Trimming</option>
+          <option value="Flower Bed Cleaning">Flower Bed Cleaning</option>
+          <option value="Leaf Cleanup">Leaf Cleanup</option>
+          <option value="Sprinkler Repair &amp; Line Extension">Sprinkler Repair &amp; Line Extension</option>
+          <option value="Fence Repair &amp; Replacement">Fence Repair &amp; Replacement</option>
+          <option value="Christmas Light Installation">Christmas Light Installation</option>
+          <option value="Other / Not sure yet">Other / Not sure yet</option>
+        </select>
       </div>
       <textarea class="contact-input full" name="message" placeholder="Tell us about your yard and what services you need... Your message goes straight to Pat's email!"></textarea>
       <button type="submit" class="btn-submit" id="submitBtn">Send My Request →</button>
@@ -855,6 +1014,7 @@
     function () {
       try {
         var out = { name: '', phone: '', email: '', details: '' };
+        var service = '';
         new FormData(form).forEach(function (value, key) {
           var k = String(key).toLowerCase();
           var v = String(value || '').trim();
@@ -862,10 +1022,12 @@
           if (k === 'from_name' || k === 'subject' || k === 'botcheck') return; // hidden Web3Forms fields, not the customer's
           if (k.indexOf('email') !== -1) out.email = v;
           else if (k.indexOf('phone') !== -1) out.phone = v;
+          else if (k === 'service') service = v;
           else if (k.indexOf('message') !== -1 || k.indexOf('detail') !== -1) out.details = v;
           else if (k.indexOf('name') !== -1 && k !== 'access_key') out.name = out.name || v;
         });
         if (!out.details) out.details = '(no message provided)';
+        if (service) out.details = 'Service needed: ' + service + '\n' + out.details;
         fetch('https://patsyardcare.floot.app/_api/quote_request', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
