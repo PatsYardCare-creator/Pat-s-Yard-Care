@@ -1046,6 +1046,7 @@
    Paste this once, just before the closing </body> tag on patsyardcare.com. */
 (function () {
   var API = "https://patsyardcare.floot.app/_api/";
+  var GOOGLE_REVIEW_URL = "https://g.page/r/CWLfwzlGfIsAEAE/review";
 
   function el(tag, css, text) {
     var e = document.createElement(tag);
@@ -1119,6 +1120,19 @@
       if (!d || !d.reviews || !d.reviews.length) return;
       if (slider) {                                   // add to the existing carousel (after the Google/Yelp/Facebook ones)
         d.reviews.forEach(function (r) { slider.appendChild(carouselCard(r)); });
+        if (!document.getElementById("pyc-review-cta")) {   // "Leave us a Google review" button under the carousel
+          var navRow = document.getElementById("reviewsNext");
+          navRow = navRow && navRow.parentNode;
+          var b = el("a", "margin:.3rem", "Leave us a Google review");
+          b.id = "pyc-review-cta"; b.href = GOOGLE_REVIEW_URL; b.target = "_blank"; b.rel = "noopener";
+          var cta = navRow && navRow.nextElementSibling;
+          if (cta && cta.className === "reviews-cta") cta.insertBefore(b, cta.firstChild);   // sits beside "See all reviews on Google"
+          else {
+            cta = el("div"); cta.className = "reviews-cta"; cta.appendChild(b);
+            if (navRow && navRow.parentNode) navRow.parentNode.insertBefore(cta, navRow.nextSibling);
+            else slider.parentNode.appendChild(cta);
+          }
+        }
         return;
       }
       var wrap = el("div", "max-width:900px;margin:0 auto;padding:8px 16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;");
@@ -1138,6 +1152,10 @@
         grid.appendChild(card);
       });
       wrap.appendChild(grid);
+      var cta2 = el("div", "text-align:center;margin-top:20px;");
+      var btn = el("a", "display:inline-block;background:#1f4d2e;color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:12px 22px;border-radius:8px;", "Leave us a Google review");
+      btn.href = GOOGLE_REVIEW_URL; btn.target = "_blank"; btn.rel = "noopener";
+      cta2.appendChild(btn); wrap.appendChild(cta2);
       box.appendChild(wrap);
     })
     .catch(function () {});
