@@ -54,7 +54,7 @@
       .float-call-btn { display: flex; }
     }
     nav {
-      position: fixed; top: calc(var(--nav-top, 34px) + var(--pyc-bar, 0px)); left: 0; right: 0; z-index: 100;
+      position: fixed; top: calc(var(--nav-top, 0px) + var(--pyc-bar, 0px)); left: 0; right: 0; z-index: 100;
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 5%; height: 72px;
       background: rgba(247,244,238,0.65); backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%);
@@ -628,10 +628,6 @@
   <svg class="snow-flake snow-hide-mobile" style="left:3.4%; width:8.3px; height:8.3px; opacity:0.71; --drift:-0.79; animation-duration:11.6s; animation-delay:-12.1s;" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="#ffffff" stroke="#a9cdea" stroke-width="1"/></svg>
   <svg class="snow-flake" style="left:96.4%; width:9.4px; height:9.4px; opacity:0.82; --drift:1.05; animation-duration:16.6s; animation-delay:-8.7s;" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="#ffffff" stroke="#a9cdea" stroke-width="1"/></svg>
   <svg class="snow-flake snow-hide-mobile" style="left:45.9%; width:7.7px; height:7.7px; opacity:0.76; --drift:-0.55; animation-duration:11.7s; animation-delay:-0.4s;" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="#ffffff" stroke="#a9cdea" stroke-width="1"/></svg>
-</div>
-
-<div class="seasonal-banner">
-  🍂 Leaf cleanup &amp; 🎄 Christmas lights — now booking both. <a href="#contact">Book yours →</a>
 </div>
 
 <nav id="navbar">
@@ -1262,15 +1258,13 @@
   const navbar = document.getElementById('navbar');
   window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 20));
 
-  // Keep nav positioned right below the banner, whatever height it wraps to
+  // Keep the hero clear of the fixed menu bar
   function adjustForBanner() {
-    const banner = document.querySelector('.seasonal-banner');
     const hero = document.getElementById('hero');
-    if (!banner || !navbar) return;
-    const bannerHeight = banner.offsetHeight;
-    document.documentElement.style.setProperty('--nav-top', bannerHeight + 'px');
+    if (!navbar) return;
+    document.documentElement.style.setProperty('--nav-top', '0px');
     if (hero) {
-      hero.style.paddingTop = (bannerHeight + navbar.offsetHeight + 24) + 'px';
+      hero.style.paddingTop = (navbar.offsetHeight + 24) + 'px';
     }
   }
   adjustForBanner();
@@ -1457,11 +1451,11 @@
       if (!a || !a.active || !a.message) return;
       var bar = el(
         "div",
-        "background:#1f4d2e;color:#fff;text-align:center;padding:10px 16px;font:600 15px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;"
+        "background:linear-gradient(90deg,#2d5a27,#b5541f);color:#fff;text-align:center;padding:9px 16px;font:500 14px/1.4 'DM Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;"
       );
       bar.appendChild(el("span", "", a.message));
       if (a.linkUrl && /^(https?:\/\/|tel:|sms:|mailto:|#|\/)/i.test(a.linkUrl)) {
-        var link = el("a", "color:#f5d76e;margin-left:10px;text-decoration:underline;white-space:nowrap;", a.linkText || "Learn more");
+        var link = el("a", "color:#fff;font-weight:700;margin-left:8px;text-decoration:underline;white-space:nowrap;", a.linkText || "Learn more");
         link.href = a.linkUrl;
         bar.appendChild(link);
       }
