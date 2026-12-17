@@ -35,7 +35,7 @@
     body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
 
     .seasonal-banner {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 101;
+      position: fixed; top: var(--pyc-bar, 0px); left: 0; right: 0; z-index: 101;
       background: linear-gradient(90deg, var(--green-mid), var(--rust));
       color: #fff; text-align: center; font-size: .82rem; font-weight: 500;
       padding: .55rem 1rem; letter-spacing: .01em;
@@ -54,7 +54,7 @@
       .float-call-btn { display: flex; }
     }
     nav {
-      position: fixed; top: var(--nav-top, 34px); left: 0; right: 0; z-index: 100;
+      position: fixed; top: calc(var(--nav-top, 34px) + var(--pyc-bar, 0px)); left: 0; right: 0; z-index: 100;
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 5%; height: 72px;
       background: rgba(247,244,238,0.65); backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%);
@@ -1042,6 +1042,110 @@
     },
     true // capture phase: runs before the page's own submit handler
   );
+})();
+</script>
+
+<script>
+/* Pat's Yard Care: website banner + customer reviews (from the app).
+   Paste this once, just before the closing </body> tag on patsyardcare.com. */
+(function () {
+  var API = "https://patsyardcare.floot.app/_api/";
+
+  function el(tag, css, text) {
+    var e = document.createElement(tag);
+    if (css) e.style.cssText = css;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  /* ---------- Announcement banner ---------- */
+  fetch(API + "announcement_public")
+    .then(function (r) { return r.json(); })
+    .then(function (a) {
+      if (a && a.json) a = a.json;            // accept a wrapped reply too
+      if (!a || !a.active || !a.message) return;
+      var bar = el(
+        "div",
+        "background:#1f4d2e;color:#fff;text-align:center;padding:10px 16px;font:600 15px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;"
+      );
+      bar.appendChild(el("span", "", a.message));
+      if (a.linkUrl && /^(https?:\/\/|tel:|sms:|mailto:|#|\/)/i.test(a.linkUrl)) {
+        var link = el("a", "color:#f5d76e;margin-left:10px;text-decoration:underline;white-space:nowrap;", a.linkText || "Learn more");
+        link.href = a.linkUrl;
+        bar.appendChild(link);
+      }
+      document.body.insertBefore(bar, document.body.firstChild);
+      // Keep the site's fixed banner + menu just below this bar, and let them slide up as it scrolls away.
+      var root = document.documentElement;
+      function sync() { root.style.setProperty("--pyc-bar", Math.max(0, Math.round(bar.getBoundingClientRect().bottom)) + "px"); }
+      sync();
+      window.addEventListener("scroll", sync, { passive: true });
+      window.addEventListener("resize", sync);
+      window.addEventListener("load", sync);
+    })
+    .catch(function () {});
+
+  /* ---------- Reviews ----------
+     Put <div id="pyc-reviews"></div> where you want them to appear. */
+  var slider = document.getElementById("reviewsSlider");   // the home page's existing review carousel
+  var box = document.getElementById("pyc-reviews");         // optional stand-alone spot
+  if (!slider && !box) return;
+
+  var STAR = '<svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>';
+  function carouselCard(r) {
+    var card = el("div"); card.className = "review-card";
+    var st = el("div"); st.className = "review-stars";
+    var n = Math.max(0, Math.min(5, Math.round(Number(r.rating) || 0)));
+    for (var i = 1; i <= 5; i++) {
+      var s = document.createElement("span"); s.innerHTML = STAR;
+      var svg = s.firstChild; if (i > n) svg.style.opacity = ".25";
+      st.appendChild(svg);
+    }
+    card.appendChild(st);
+    if (r.comment) { var t = el("p", "", "\u201c" + r.comment + "\u201d"); t.className = "review-text"; card.appendChild(t); }
+    var au = el("div"); au.className = "review-author";
+    var av = el("div", "", String(r.name || "?").trim().charAt(0).toUpperCase()); av.className = "review-avatar";
+    var who = el("div"); var nm = el("div", "", r.name || "Customer"); nm.className = "review-name";
+    var src = el("div", "", "Customer Review"); src.className = "review-source";
+    who.appendChild(nm); who.appendChild(src); au.appendChild(av); au.appendChild(who); card.appendChild(au);
+    return card;
+  }
+
+  function stars(n) {
+    var s = "";
+    for (var i = 1; i <= 5; i++) s += i <= Math.round(n) ? "\u2605" : "\u2606";
+    return s;
+  }
+
+  fetch(API + "reviews_public")
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (d && d.json) d = d.json;            // accept a wrapped reply too
+      if (!d || !d.reviews || !d.reviews.length) return;
+      if (slider) {                                   // add to the existing carousel (after the Google/Yelp/Facebook ones)
+        d.reviews.forEach(function (r) { slider.appendChild(carouselCard(r)); });
+        return;
+      }
+      var wrap = el("div", "max-width:900px;margin:0 auto;padding:8px 16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;");
+      var head = el("div", "text-align:center;margin-bottom:18px;");
+      head.appendChild(el("div", "font-size:28px;color:#c9a227;letter-spacing:2px;", stars(d.average)));
+      head.appendChild(
+        el("div", "font-size:15px;color:#555;margin-top:4px;", d.average + " out of 5 \u00b7 " + d.count + " review" + (d.count === 1 ? "" : "s"))
+      );
+      wrap.appendChild(head);
+
+      var grid = el("div", "display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;");
+      d.reviews.forEach(function (r) {
+        var card = el("div", "background:#fff;border:1px solid #e6e1d3;border-radius:10px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.06);");
+        card.appendChild(el("div", "color:#c9a227;font-size:18px;letter-spacing:1px;", stars(r.rating)));
+        if (r.comment) card.appendChild(el("p", "margin:8px 0 10px;font-size:15px;line-height:1.5;color:#333;", "\u201c" + r.comment + "\u201d"));
+        card.appendChild(el("div", "font-size:13px;font-weight:700;color:#1f4d2e;", r.name));
+        grid.appendChild(card);
+      });
+      wrap.appendChild(grid);
+      box.appendChild(wrap);
+    })
+    .catch(function () {});
 })();
 </script>
 </body>
